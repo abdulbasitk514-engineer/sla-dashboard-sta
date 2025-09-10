@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLA Tracking Dashboard</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><i class="fas fa-chart-line"></i> SLA Tracking Dashboard</h1>
+            <div class="header-controls">
+                <div class="data-source-controls">
+                    <label for="csvFileInput" class="btn btn-secondary">
+                        <i class="fas fa-upload"></i> Upload CSV
+                    </label>
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                    <button id="downloadTemplateBtn" class="btn btn-secondary" title="Download CSV template with correct format">
+                        <i class="fas fa-download"></i> Template
+                    </button>
+                    <select id="dataSourceSelect" class="data-source-select">
+                        <option value="sim">Live SIM Data</option>
+                        <option value="csv">CSV File</option>
+                        <option value="mock">Mock Data</option>
+                    </select>
+                </div>
+                <button id="refreshBtn" class="btn btn-primary">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <div class="last-updated">
+                    Last Updated: <span id="lastUpdated">Never</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-clock text-warning"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Total Active Tickets</h3>
+                    <div class="metric-value" id="totalTickets">0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-check-circle text-success"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Within SLA</h3>
+                    <div class="metric-value" id="withinSLA">0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>At Risk (< 2hrs)</h3>
+                    <div class="metric-value" id="atRisk">0</div>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">
+                    <i class="fas fa-times-circle text-danger"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Breached SLA</h3>
+                    <div class="metric-value" id="breachedSLA">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="sla-chart-container">
+                <h2>SLA Status Overview</h2>
+                <canvas id="slaChart" width="400" height="200"></canvas>
+            </div>
+
+            <div class="tickets-container">
+                <div class="section-header">
+                    <h2>Active Tickets</h2>
+                    <div class="filter-controls">
+                        <select id="statusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="Assigned">Assigned</option>
+                            <option value="Researching">Researching</option>
+                            <option value="Work In Progress">Work In Progress</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                        <select id="slaFilter">
+                            <option value="all">All SLA Status</option>
+                            <option value="within">Within SLA</option>
+                            <option value="at-risk">At Risk</option>
+                            <option value="breached">Breached</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tickets-table-container">
+                    <table id="ticketsTable" class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Created</th>
+                                <th>SLA Target</th>
+                                <th>Time Remaining</th>
+                                <th>SLA Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody">
+                            <!-- Tickets will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading ticket data...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/sla-calculator.js"></script>
+    <script src="src/chart-utils.js"></script>
+    <script src="src/csv-parser.js"></script>
+    <script src="src/sim-integration.js"></script>
+    <script src="src/dashboard.js"></script>
+</body>
+</html>

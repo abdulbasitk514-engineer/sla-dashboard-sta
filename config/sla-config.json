@@ -1,0 +1,69 @@
+{
+  "slaDefinitions": {
+    "SEV2": {
+      "targetHours": 4,
+      "slaHours": 24,
+      "businessHours": false,
+      "description": "SEV2 - 4 Hour Target; SLA is 24 Hours"
+    },
+    "SEV2.5": {
+      "targetHours": 4,
+      "slaHours": 24,
+      "businessHours": true,
+      "description": "SEV2.5 (Daytime SEV2) - 4 Hour Target; SLA is 24 Hours"
+    },
+    "SEV3": {
+      "targetHours": 72,
+      "slaHours": 72,
+      "businessHours": true,
+      "businessDays": 3,
+      "description": "SEV3 - 3 business days"
+    },
+    "SEV4": {
+      "targetHours": 144,
+      "slaHours": 144,
+      "businessHours": true,
+      "businessDays": 6,
+      "description": "SEV4 - 6 business days"
+    },
+    "SEV5": {
+      "targetHours": 480,
+      "slaHours": 480,
+      "businessHours": true,
+      "businessDays": 20,
+      "description": "SEV5 - 20 business days"
+    }
+  },
+  "businessHours": {
+    "start": 9,
+    "end": 17,
+    "weekdays": [1, 2, 3, 4, 5],
+    "timezone": "UTC"
+  },
+  "alertThresholds": {
+    "atRiskMinutes": 120,
+    "criticalMinutes": 30
+  },
+  "refreshInterval": 300000,
+  "simApiConfig": {
+    "baseUrl": "https://t.corp.amazon.com/issues/",
+    "query": "extensions.tt.status:(Assigned OR Researching OR \"Work In Progress\" OR Pending) AND extensions.tt.assignedGroup:\"BXT-SupportToolsAutomation\"",
+    "timeout": 30000
+  },
+  "dashboard": {
+    "title": "SLA Tracking Dashboard - BXT Support Tools Automation",
+    "autoRefresh": true,
+    "showTimeline": true,
+    "maxTicketsInTable": 100,
+    "defaultFilters": {
+      "status": "all",
+      "sla": "all"
+    }
+  },
+  "notifications": {
+    "enabled": true,
+    "slaBreachAlert": true,
+    "atRiskAlert": true,
+    "emailNotifications": false
+  }
+}
